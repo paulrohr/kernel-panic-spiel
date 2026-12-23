@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101a22">
+  <title>Testlabor · Kernel Panic</title>
+  <script type="module" crossorigin src="../assets/laboratory-uXkkgUC3.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/book-matches-CphVGMTv.js">
+  <link rel="stylesheet" crossorigin href="../assets/book-matches-BT6AEQjT.css">
+  <link rel="stylesheet" crossorigin href="../assets/laboratory-Dst6Zklk.css">
+</head>
+<body class="lab-page">
+  <header class="lab-header"><h1>Testlabor</h1><p>Versuche laufen getrennt von deinem Spielstand.</p><a href="../">Zum Schreibtisch</a></header>
+  <main class="lab-main">
+    <section class="lab-field" aria-label="Versuchsfeld">
+      <div class="lab-stage"><canvas id="lab-field" aria-label="Spielfeld zum Platzieren und Auswählen von Türmen"></canvas></div>
+      <div class="lab-readout"><strong id="lab-phase"></strong><span id="lab-meter"></span></div>
+      <div class="lab-actions"><button id="lab-start" class="lab-primary">Testwelle starten</button><button id="lab-pause" hidden>Pause</button><button id="lab-fast" hidden>Sofort auswerten</button><button id="lab-edit" hidden>Zurück zum Aufbau</button><button id="lab-board">Platine</button></div>
+      <p class="lab-message" role="status" id="lab-message">Wähle einen Turm und tippe auf eine freie Stelle neben der Strecke.</p>
+    </section>
+    <aside class="lab-console">
+      <nav aria-label="Laborbereiche"><button data-page="setup" aria-pressed="true">Aufbau</button><button data-page="wave" aria-pressed="false">Testwelle</button><button data-page="results" aria-pressed="false">Vergleich</button></nav>
+      <section id="lab-setup">
+        <h2>Türme und Items</h2>
+        <label>Turm platzieren<select id="lab-tower"></select></label>
+        <label>Gebauter Turm<select id="lab-selected"></select></label>
+        <div id="lab-upgrades" class="lab-stack"></div>
+        <div class="lab-buttons"><button id="lab-aim" hidden>Zielpunkt setzen</button><button id="lab-sell" disabled>Turm verkaufen</button></div>
+        <label id="lab-target-row" hidden>Zielwahl<select id="lab-target"></select></label>
+        <details><summary>Strom und Erz</summary><div id="lab-base" class="lab-stack"></div></details><div class="lab-rule"></div>
+        <label class="lab-check" id="lab-fit-row" hidden><input id="lab-fit" type="checkbox">Nur passende Items für diesen Turm</label>
+        <label>Item<select id="lab-item"></select></label>
+        <div class="lab-buttons"><label>Farbstufe<select id="lab-tier"></select></label><button id="lab-add">Auf die Platine legen</button></div>
+        <p id="lab-item-info"></p><details><summary>Strecke und Startmittel</summary>
+          <form id="lab-arena">
+            <label>Strecke<select name="map" id="lab-map"></select></label>
+            <label>Startrechner<select name="machine" id="lab-machine"></select></label>
+            <label>Seed<input name="seed" type="number" required min="0" max="4294967295" value="1"></label>
+            <label>Token<input name="tokens" type="number" required min="0" max="1000000" value="5000"></label>
+            <label>Daten<input name="data" type="number" required min="0" max="10000" value="30"></label>
+            <label>Leben<input name="lives" type="number" required min="1" max="100000" value="100"></label>
+            <label class="lab-check"><input name="network" type="checkbox">Versorgungsnetz verwenden</label>
+            <button type="submit">Neuen Aufbau anlegen</button>
+          </form>
+        </details>
+        <details id="lab-archive"><summary>Aufbau aus Run-Protokoll</summary>
+          <label>Gespeicherter Run<select id="lab-log"></select></label>
+          <label>Protokolldatei öffnen<input id="lab-file" type="file" accept=".kpr,.json,.gz"></label>
+          <label>Aufgezeichnete Welle<select id="lab-recorded-wave"></select></label>
+          <button id="lab-import" disabled>Aufbau vor dieser Welle laden</button>
+        </details>
+      </section>
+      <section id="lab-wave" hidden>
+        <h2>Testwelle</h2>
+        <label>Schnellversuch<select id="lab-preset"></select></label>
+        <label>Wellenplan<select id="lab-mode"><option value="regular">Originalwelle des Seeds</option><option value="custom">Eigene Gegnergruppen</option></select></label>
+        <label>Wellennummer<input id="lab-number" type="number" required min="1" value="1"></label>
+        <div id="lab-custom" hidden>
+          <label>Gegner<select id="lab-enemy"></select></label>
+          <div class="lab-buttons"><label>Stufe<select id="lab-enemy-tier"></select></label><label>Anzahl<input id="lab-count" type="number" required min="1" max="200" value="10"></label></div>
+          <fieldset id="lab-properties"><legend>Eigenschaften</legend></fieldset>
+          <button id="lab-group">Gruppe hinzufügen</button>
+        </div>
+        <ol id="lab-groups"></ol>
+        <details id="lab-series"><summary>Mehrere Wellen testen</summary>
+          <p>Jede Welle startet mit demselben Aufbau und denselben Ressourcen.</p>
+          <label>Bis einschließlich Welle<input id="lab-last" type="number" min="1" value="5" required></label>
+          <button id="lab-batch">Serie auswerten</button>
+        </details>
+      </section>
+      <section id="lab-results" hidden><h2>Versuche vergleichen</h2><p id="lab-empty">Hier erscheinen deine abgeschlossenen Versuche.</p><div id="lab-compare" hidden></div><div id="lab-history"></div></section>
+    </aside>
+  </main>
+</body></html>
